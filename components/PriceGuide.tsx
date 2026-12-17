@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import RequestForm from "./RequestForm";
 import { CARS, LABOR_RATE_HIGH, LABOR_RATE_LOW, SYMPTOMS, estimate, formatUSD } from "@/lib/catalog";
 
 export default function PriceGuide() {
@@ -9,6 +10,7 @@ export default function PriceGuide() {
   const e = estimate(carId, symptomId);
 
   return (
+    <div className="space-y-8">
     <div className="grid gap-6 lg:grid-cols-[1fr_420px] lg:items-start">
       <form className="space-y-6" aria-label="Price guide" onSubmit={(ev) => ev.preventDefault()}>
         <Choices legend="1. Your car" name="car" value={carId} onChange={setCarId} options={CARS.map((c) => ({ id: c.id, label: c.label }))} />
@@ -47,6 +49,8 @@ export default function PriceGuide() {
         </dl>
         <p className="mt-4 text-xs text-ink-soft">Made-up sample prices. A real shop confirms the price after looking at the car.</p>
       </section>
+    </div>
+    <RequestForm carId={carId} symptomId={symptomId} />
     </div>
   );
 }
